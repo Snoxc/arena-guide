@@ -264,7 +264,7 @@
    }
    if(preview){
      const title=get('example-title');
-     title.textContent='Отзывы';
+     title.textContent='Отзывы со всех сервисов';
    }
    const configured=preview?settings.previewProducts:links;
    if(preview){
