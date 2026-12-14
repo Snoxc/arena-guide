@@ -25,17 +25,16 @@
   display:block;
   width:var(--flake-size);
   height:var(--flake-size);
-  border-radius:50%;
-  background:radial-gradient(circle at 37% 35%,#fff,#e4f3ff 78%);
+  color:#e4f6ff;
   opacity:var(--flake-alpha);
   animation:snow-falling var(--flake-duration) var(--flake-delay) linear infinite;
   will-change:transform;
 }
 @keyframes snow-falling{
   from {transform:translate3d(0,-10px,0)}
-  to {transform:translate3d(var(--flake-drift),calc(100vh + 60px),0)}
+  to {transform:translate3d(var(--flake-drift),calc(100vh + 60px),0) rotate(270deg)}
 }
-@media (max-width:900px){
+@media (max-width:1024px){
  .snow-overlay .snowflake:nth-child(n+21){display:none;}
 }
 @media (max-width:560px){
@@ -43,3 +42,6 @@
  .snow-overlay .snowflake:nth-child(n+13){display:none;}
 }
 @media print{.snow-overlay{display:none!important}.snow-toggle{display:none!important}}
+
+.snowflake svg{display:block;width:100%;height:100%}
+body:not(.dark) .snowflake{color:#699cc3}

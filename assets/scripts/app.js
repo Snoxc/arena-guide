@@ -3,14 +3,7 @@
 				all = s => [...document.querySelectorAll(s)]
 			const chapters = all('.chapter'),
 				navLinks = all('.sidebar .nav-items>a')
-            // Desktop-only group collapse. Mobile always displays the entire contents.
-            const desktopNav=matchMedia('(min-width: 901px)'), navSections=all('.nav-section');
-            let collapsedGroups=new Set();
-            try{const value=JSON.parse(localStorage.getItem('arena-nav-groups')||'[]');if(Array.isArray(value))collapsedGroups=new Set(value.filter(k=>navSections.some(g=>g.dataset.navGroup===k)))}catch{}
-            function syncNavGroups(){for(const group of navSections){const closed=desktopNav.matches&&collapsedGroups.has(group.dataset.navGroup);group.classList.toggle('is-collapsed',closed);group.querySelector('.nav-group-toggle').setAttribute('aria-expanded',String(!closed));group.querySelector('.nav-items').hidden=closed;}}
-            for(const group of navSections){group.querySelector('.nav-group-toggle').addEventListener('click',()=>{if(!desktopNav.matches)return;const key=group.dataset.navGroup;collapsedGroups.has(key)?collapsedGroups.delete(key):collapsedGroups.add(key);try{localStorage.setItem('arena-nav-groups',JSON.stringify([...collapsedGroups]))}catch{}syncNavGroups()})}
-            arenaWatchMedia(desktopNav,syncNavGroups);syncNavGroups();
-			function progress() {
+function progress() {
 				const d = document.documentElement
 				$('.back-top').classList.toggle('visible', d.scrollTop > 180)
 				$('#progress').style.transform = 'scaleX(' + Math.min(1,Math.max(0,d.scrollTop / Math.max(1, d.scrollHeight - d.clientHeight))) + ')'
@@ -39,14 +32,14 @@
             const theme = $('#theme')
 			function applyTheme(dark) {
 				document.body.classList.toggle('dark', dark)
-				document.querySelector('meta[name=theme-color]').content = dark ? '#202020' : '#ffffff'
+				document.querySelector('meta[name=theme-color]').content = dark ? '#0f1013' : '#f4f5f8'
 				theme.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему')
 				theme.setAttribute('aria-pressed', String(dark))
 				theme.removeAttribute('title')
 			}
 			try {
-				applyTheme(localStorage.getItem('arena-theme') ? localStorage.getItem('arena-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
-			} catch {applyTheme(matchMedia('(prefers-color-scheme: dark)').matches)}
+				applyTheme(localStorage.getItem('arena-theme') ? localStorage.getItem('arena-theme') === 'dark' : true)
+			} catch {applyTheme(true)}
 			theme.onclick = () => {
 				const dark = !document.body.classList.contains('dark')
 				applyTheme(dark)
@@ -90,7 +83,7 @@
             $('#reset-search').onclick=()=>{clearSearch();showSearch(true)};
             function menu(open,restore=true){const side=$('.sidebar');if(open){showSearch(false,false);menuReturn=document.activeElement;side.classList.add('open');$('#menu-shade').hidden=false;menuTrigger?.setAttribute('aria-expanded','true');$('#mobile-menu').setAttribute('aria-expanded','true');document.body.classList.add('menu-open');$('#menu-close').focus()}else{const wasOpen=side.classList.contains('open');side.classList.remove('open');$('#menu-shade').hidden=true;menuTrigger?.setAttribute('aria-expanded','false');$('#mobile-menu').setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');if(wasOpen&&restore&&menuReturn?.isConnected)menuReturn.focus();menuReturn=null}}
             menuTrigger&&(menuTrigger.onclick=()=>menu(true));$('#mobile-menu').onclick=()=>menu(true);$('#menu-close').onclick=()=>menu(false);$('#menu-shade').onclick=()=>menu(false);
-            arenaWatchMedia(matchMedia('(min-width: 901px)'),e=>{if(e.matches)menu(false,false)});
+            arenaWatchMedia(matchMedia('(min-width: 1025px)'),e=>{if(e.matches)menu(false,false)});
             document.addEventListener('click',e=>{
               const path=e.composedPath();
               if(path.includes(panel)||path.includes(toggle)||path.includes($('#mobile-search')))return;
@@ -131,7 +124,7 @@
             const video=$('#guide-video'), startVideo=$('#video-start'), videoMessage=$('#video-message'), videoRetry=$('#video-retry');
             let videoAttempt=0, videoTimer=0, restoreTime=0, hasPlayed=false, sources=[], sourceIndex=0;
             const stopVideoTimer=()=>{clearTimeout(videoTimer);videoTimer=0};
-            function showVideoMessage(message,retry=false){videoMessage.textContent=message;videoRetry.hidden=!retry;}
+            function showVideoMessage(message,retry=false){videoMessage.textContent=retry?message:'';videoRetry.hidden=!retry;const overlay=document.getElementById('video-feedback');if(overlay)overlay.hidden=!retry;}
             function watchVideoLoad(){stopVideoTimer();videoTimer=setTimeout(()=>{if(!video.error&&!video.ended&&video.readyState<3)showVideoMessage('Видео ещё загружается. На медленном соединении это может занять больше времени.',true);},15000);}
             function videoUnavailable(message){stopVideoTimer();startVideo.disabled=false;video.hidden=true;startVideo.hidden=false;showVideoMessage(message,true);}
             function videoErrorMessage(){switch(video.error?.code){case 1:return 'Загрузка прервана. Попробуйте ещё раз.';case 2:return 'Ошибка сети при загрузке видео. Проверьте соединение и повторите попытку.';case 3:return 'Браузер не смог декодировать видео.';case 4:return 'Браузер не смог открыть источник видео. Возможна проблема формата или сервера.';default:return 'Видео не удалось открыть. Попробуйте ещё раз.';}}
@@ -169,8 +162,8 @@
             }
             startVideo.onclick=playVideo;videoRetry.onclick=playVideo;
             video.addEventListener('error',()=>{if(video.hasAttribute('src')&&video.error)failVideoSource()});
-            video.addEventListener('waiting',()=>{if(!video.paused){showVideoMessage('Буферизация видео…');watchVideoLoad()}});
-            video.addEventListener('stalled',()=>{if(!video.ended){showVideoMessage('Ожидаем данные от сервера…',true);watchVideoLoad()}});
+            video.addEventListener('waiting',()=>{if(!video.paused){showVideoMessage('');watchVideoLoad()}});
+            video.addEventListener('stalled',()=>{if(!video.ended){showVideoMessage('');watchVideoLoad()}});
             video.addEventListener('canplay',()=>{stopVideoTimer();showVideoMessage('')});
             video.addEventListener('playing',()=>{stopVideoTimer();showVideoMessage('');if(!hasPlayed){hasPlayed=true;const t=restoreTime;restoreTime=0;if(Number.isFinite(t)&&t>0&&t<video.duration-5&&video.currentTime<2){try{video.currentTime=t}catch{}}}});
             video.addEventListener('pause',()=>{if(hasPlayed&&Number.isFinite(video.duration)&&!video.error){try{localStorage.setItem('arena-video-time',String(video.ended?0:video.currentTime))}catch{}}});

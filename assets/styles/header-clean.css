@@ -39,7 +39,7 @@
 .header-right #snow-toggle {width:44px;height:44px;flex:0 0 44px}
 /* The bottom navigation has its own search button. Hide ONLY the header search
    when that bar is available. The search panel remains functional on mobile. */
-@media (max-width:900px) {
+@media (max-width:1024px) {
   .header-right #search-toggle {display:none!important}
   .header-right #snow-toggle {width:42px;height:44px;flex-basis:42px}
 }

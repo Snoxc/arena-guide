@@ -1,0 +1,74 @@
+/* Общая палитра окон гайда и магазина. Размеры и анимации задают сами компоненты. */
+body {
+  --dialog-paper:var(--paper);
+  --dialog-panel:var(--note);
+  --dialog-hover:color-mix(in srgb,var(--accent) 13%,var(--note));
+  --dialog-tint:radial-gradient(ellipse 95% 100% at 0 0,color-mix(in srgb,var(--accent) 18%,transparent),transparent 100%);
+}
+body dialog[id] {
+  --oc-sheet:var(--dialog-paper);
+  background:var(--dialog-paper) !important;
+  color:var(--text) !important;
+  border:0;
+}
+body dialog[id]::backdrop {
+  background:rgba(1,10,21,.72) !important;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+body dialog[id] :is(.shop-dialog-inner,.ag-support-inner,.buyer-box) {
+  background:transparent !important;
+  color:var(--text);
+}
+body dialog[id]:not(#shop-detail) {
+  background-image:var(--dialog-tint) !important;
+  background-size:100% 130px !important;
+  background-repeat:no-repeat !important;
+}
+body dialog[id] :is(h2,.favorites-head,.shop-contact-number) {color:var(--text)}
+body dialog[id] :is(.ag-support-channel,.favorite-row,.shop-contact-number,.shop-detail-section,.shop-tariff-row,.buyer-content details,.buyer-content section) {
+  background:var(--dialog-panel) !important;
+}
+body dialog[id] :is(.ag-support-channel,.favorite-row):hover {background:var(--dialog-hover) !important}
+body dialog[id] :is(#close-zoom,#favorites-close,#shop-close,#support-close,#shop-menu-close,#shop-max-close,.review-close,.rating-close,.buyer-box header button) {
+  background:var(--dialog-panel) !important;
+  color:var(--text) !important;
+}
+body dialog[id] :is(#close-zoom,#favorites-close,#shop-close,#support-close,#shop-menu-close,#shop-max-close,.review-close,.rating-close,.buyer-box header button):hover {
+  background:var(--dialog-hover) !important;
+  color:var(--accent) !important;
+}
+body #search-panel,body #search-pop {background-color:var(--dialog-paper)}
+
+#shop-detail .shop-tariff-list{
+  container-type:inline-size;padding:0;overflow:hidden;background:var(--dialog-panel);
+}
+#shop-detail .shop-tariff-row{padding:13px 18px;gap:8px}
+#shop-detail .shop-tariff-row .shop-tariff-name{
+  display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;
+}
+body dialog#shop-detail .shop-tariff-row.is-popular{
+  background:linear-gradient(100deg,#30baff21,#58cfff0a),var(--dialog-panel) !important;
+}
+#shop-detail .tariff-popular{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;margin-left:5px;
+  border-radius:20px;background:#ffecd5;color:#8f4000;
+  font-size:12px;font-weight:750;line-height:16px;
+}
+.dark #shop-detail .tariff-popular{background:#ffab451c;color:#ffd39a}
+#shop-detail .tariff-popular svg{width:15px;height:15px;color:#ea721a}
+.dark #shop-detail .tariff-popular svg{color:#ffae57}
+#shop-detail .tariff-short{display:none}
+@container (max-width:380px){
+  #shop-detail .shop-tariff-row{padding-inline:13px}
+  #shop-detail .tariff-full{display:none}
+  #shop-detail .tariff-short{display:inline}
+  #shop-detail .tariff-popular{margin-left:2px;padding:3px 8px;gap:3px}
+}
+@container (max-width:310px){
+  #shop-detail .shop-tariff-row{padding-inline:10px;gap:4px}
+  #shop-detail .shop-tariff-row .shop-tariff-name{gap:4px}
+  #shop-detail .shop-tariff-name small{font-size:12px}
+  #shop-detail .shop-tariff-price{font-size:14px}
+  #shop-detail .tariff-popular{padding-inline:6px;margin-left:0}
+}

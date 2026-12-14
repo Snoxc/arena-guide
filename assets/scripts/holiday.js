@@ -53,7 +53,6 @@
     }));
 
     const snowButton=$('#snow-toggle');
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     const holidays=c.holidaySeason!==false;
     document.body.classList.toggle('holiday-season',holidays);
     let preference;
@@ -74,19 +73,17 @@
       }
     }
     function snowRefresh(){
-      const effective=holidays&&preference&&!reduced.matches;
+      const effective=holidays&&preference;
       overlay.classList.toggle('is-active',effective);
       snowButton?.setAttribute('aria-pressed',String(effective));
-      const label=reduced.matches?'Снег отключён настройкой уменьшения анимации':(effective?'Выключить снег':'Включить снег');
+      const label=effective?'Выключить снег':'Включить снег';
       snowButton?.setAttribute('aria-label',label);snowButton?.setAttribute('title',label);
-      snowButton&&(snowButton.disabled=!holidays||reduced.matches);
+      snowButton&&(snowButton.disabled=!holidays);
     }
     snowButton?.addEventListener('click',()=>{
       preference=!preference;try{localStorage.setItem('guide-snow-enabled',String(preference))}catch{}
       snowRefresh();
     });
-    if(reduced.addEventListener)reduced.addEventListener('change',snowRefresh);
-    else if(reduced.addListener)reduced.addListener(snowRefresh);
     snowRefresh();
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',whenReady,{once:true});else whenReady();

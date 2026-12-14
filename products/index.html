@@ -1,0 +1,588 @@
+<!doctype html>
+
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta content="width=device-width,initial-scale=1,viewport-fit=cover,viewport-fit=cover" name="viewport" />
+		<meta content="#ffffff" name="theme-color" />
+		<meta content="Каталог цифровых товаров Alexandr — кредиты и доступ к нейросетям." name="description" />
+		<title>Товары — Alexandr Guide</title>
+		<link href="../assets/images/icon-192.png" rel="icon" />
+		<link href="../manifest.webmanifest" rel="manifest" />
+		<link href="../assets/styles/base.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/interactive.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/snow.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/header-clean.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/shop.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/support.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/polish.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/occium.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/media.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/media-refinement.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/media-parity.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/catalog.css?v=6.15.15" rel="stylesheet" />
+		<link href="../assets/styles/surfaces.css?v=6.15.15" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles/dialogs.css?v=6.15.15" />
+	</head>
+	<body class="shop-page">
+		<div aria-hidden="true" class="media-background"><canvas></canvas></div>
+		<script>
+			try {
+				document.body.classList.toggle('dark', localStorage.getItem('arena-theme') !== 'light')
+			} catch {
+				document.body.classList.add('dark')
+			}
+		</script>
+		<a class="skip" href="#catalog">Перейти к товарам</a>
+		<header class="header">
+			<div class="header-inner">
+				<div class="shop-header-primary">
+					<a class="brand" href="../"
+						><span aria-hidden="true" class="brand-symbol"><img alt="" height="44" src="../assets/images/brand.svg" width="44" /></span><span>Alexandr</span></a
+					><button id="media-collapse" class="icon-button" type="button" aria-label="Свернуть содержание" aria-controls="sidebar" aria-expanded="true"></button>
+					<nav class="oc-page-switch media-section-switch" aria-label="Разделы сайта"><a href="../">Гайд</a><a href="./" aria-current="page">Товары</a></nav>
+					<span class="media-page-title">Товары</span
+					><a aria-label="Вернуться к руководству" class="shop-header-link" href="../"
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-arrow-left-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"></path></svg
+						></span>
+						<span>К руководству</span></a
+					>
+				</div>
+				<div class="header-right">
+					<button aria-label="Выключить снег" aria-pressed="true" class="icon-button snow-toggle" id="snow-toggle" type="button">
+						<span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-snow"></i
+							><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22">
+								<path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M8.8 5.2 12 8l3.2-2.8M8.8 18.8 12 16l3.2 2.8M4.7 12.7 8 11l-.4-3.4M19.3 11.3 16 13l.4 3.4"></path></svg
+						></span>
+					</button>
+					<div class="reading-bar" id="reading-bar">
+						<div class="search-panel" hidden="" id="search-panel">
+							<label class="search-box"
+								><span aria-hidden="true" class="ui-icon"
+									><i class="hgi hgi-stroke hgi-search-01"></i
+									><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+										<circle cx="10.8" cy="10.8" r="6.8"></circle>
+										<path d="m16 16 4.5 4.5"></path></svg></span
+								><input aria-label="Поиск по руководству и товарам" autocomplete="off" id="search" placeholder="Поиск по сайту…" spellcheck="false" type="search" /></label
+							><button aria-label="Закрыть поиск" class="icon-button" id="search-close" type="button">
+								<span aria-hidden="true" class="ui-icon"
+									><i class="hgi hgi-stroke hgi-cancel-01"></i
+									><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+										<path d="m6 6 12 12M18 6 6 18"></path></svg
+								></span>
+							</button>
+							<div class="search-pop" hidden="" id="search-pop">
+								<div aria-live="polite" id="search-status" role="status"></div>
+								<div class="search-results" hidden="" id="search-results"></div>
+							</div>
+						</div>
+						<button aria-controls="search-panel" aria-expanded="false" aria-label="Поиск по сайту" class="icon-button" id="search-toggle" type="button">
+							<span aria-hidden="true" class="ui-icon"
+								><i class="hgi hgi-stroke hgi-search-01"></i
+								><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+									<circle cx="10.8" cy="10.8" r="6.8"></circle>
+									<path d="m16 16 4.5 4.5"></path></svg
+							></span>
+						</button>
+					</div>
+					<button
+						aria-controls="support-dialog"
+						aria-expanded="false"
+						aria-haspopup="dialog"
+						aria-label="Поддержка"
+						class="icon-button support-toggle"
+						id="support-toggle"
+						type="button"
+					>
+						<span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-headset"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path
+									d="M3 13v-2a9 9 0 0 1 18 0v2M3 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2zM19 18c0 2-2 3-5 3h-2"
+								></path></svg
+						></span></button
+					><button aria-label="Сменить тему" class="icon-button" id="theme" type="button">
+						<span class="theme-moon"
+							><span aria-hidden="true" class="ui-icon"
+								><i class="hgi hgi-stroke hgi-moon-02"></i
+								><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+									<path d="M20.5 15.3A8.7 8.7 0 0 1 8.7 3.5 8.8 8.8 0 1 0 20.5 15.3Z"></path></svg></span></span
+						><span class="theme-sun"
+							><span aria-hidden="true" class="ui-icon"
+								><i class="hgi hgi-stroke hgi-sun-03"></i
+								><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+									<circle cx="12" cy="12" r="4"></circle>
+									<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg></span
+						></span>
+					</button>
+				</div>
+			</div>
+		</header>
+		<div class="shell shop-shell">
+			<aside class="sidebar shop-sidebar" id="sidebar">
+				<nav aria-label="Навигация по сайту">
+					<div class="nav-items">
+						<a href="../"
+							><span aria-hidden="true" class="ui-icon"
+								><i class="hgi hgi-stroke hgi-home-01"></i
+								><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+									<path d="M3 10.5 12 3l9 7.5V20H15v-7H9v7H3z"></path></svg
+							></span>
+							Руководство</a
+						><a aria-current="page" class="active" href="./"
+							><span aria-hidden="true" class="ui-icon"
+								><i class="hgi hgi-stroke hgi-shopping-bag-01"></i
+								><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+									<path d="M5 8h14l2 13H3L5 8Z"></path>
+									<path d="M8 9V6a4 4 0 0 1 8 0v3"></path></svg
+							></span>
+							Товары</a
+						>
+					</div>
+					<div class="shop-nav-title">Руководство</div>
+					<div class="nav-items">
+						<a href="../#video-guide"
+							><span aria-hidden="true" class="ui-icon"
+								><i class="hgi hgi-stroke hgi-play-circle"></i
+								><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+									<circle cx="12" cy="12" r="9"></circle>
+									<path d="m10 8 6 4-6 4z"></path></svg
+							></span>
+							Видеоинструкция</a
+						><a href="../#prompts"
+							><span aria-hidden="true" class="ui-icon"
+								><i class="hgi hgi-stroke hgi-ai-magic"></i
+								><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+									<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"></path></svg
+							></span>
+							Промпты</a
+						><a href="../#faq"
+							><span aria-hidden="true" class="ui-icon"
+								><i class="hgi hgi-stroke hgi-help-circle"></i
+								><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+									<circle cx="12" cy="12" r="9"></circle>
+									<path d="M9 9a3 3 0 1 1 4 3c-1 1-1 1-1 2m0 3h.01"></path></svg
+							></span>
+							Частые вопросы</a
+						>
+					</div>
+				</nav>
+				<div class="sidebar-bottom">
+					<img alt="Фото автора Alexandr" class="author-avatar" height="36" src="../assets/images/author-alexandr.jpg" width="36" />
+					<div>Автор Alexandr<small>Понятно. Пошагово. С примерами.</small></div>
+				</div>
+			</aside>
+			<main id="catalog">
+				<nav aria-label="Хлебные крошки" class="shop-breadcrumb">
+					<a href="../">Главная</a><span aria-hidden="true" class="crumb-chevron">›</span><span aria-current="page">Товары</span>
+				</nav>
+				<section class="shop-hero">
+					<div class="hero-art" aria-hidden="true">
+						<i></i><i></i><i></i><span class="ui-icon"><i class="hgi hgi-stroke hgi-shopping-bag-01"></i></span>
+					</div>
+					<div class="shop-hero-copy">
+						<span class="shop-eyebrow">ALEXANDR / STORE</span>
+						<h1>Товары</h1>
+						<p>Цифровые продукты для работы с нейросетями, творчества и разработки.</p>
+					</div>
+				</section>
+				<!-- <section class="shop-help">
+					<div class="shop-help-copy">
+						<h2>Связаться с продавцом</h2>
+						<p>Ежедневно, 8:00–23:00 МСК</p>
+					</div>
+					<div aria-label="Способы связи" class="shop-help-actions" role="group">
+						<a aria-label="Написать в Telegram" class="shop-secondary shop-messenger" href="https://t.me/snoxcoff" rel="noopener noreferrer" target="_blank"
+							><img alt="" decoding="async" height="36" src="../assets/images/messenger-telegram.webp?v=6.15.15" width="36" /></a
+						><button aria-haspopup="dialog" aria-label="Написать в MAX" class="shop-secondary shop-messenger" id="shop-max-contact" type="button">
+							<img alt="" decoding="async" height="36" src="../assets/images/messenger-max.webp?v=6.15.15" width="36" />
+						</button>
+					</div>
+				</section> -->
+				<section aria-labelledby="shop-catalog-title" class="shop-catalog" id="shop-list">
+					<h2 class="ag-visually-hidden" id="shop-catalog-title">Каталог</h2>
+					<div aria-label="Категории товаров" class="shop-filters" id="shop-filters"></div>
+					<div class="shop-products" id="shop-products"></div>
+					<div class="shop-empty" hidden="" id="shop-empty">
+						<strong>Ничего не найдено</strong>
+						<p>Попробуйте изменить запрос или категорию.</p>
+						<button class="shop-secondary" id="shop-reset" type="button">Сбросить фильтры</button>
+					</div>
+					<noscript>Для отображения каталога включите JavaScript.</noscript>
+				</section>
+				<div class="seller-wrap">
+					<section class="seller-profile" aria-labelledby="seller-name">
+						<img class="seller-portrait" src="../assets/images/author-alexandr.jpg" alt="" width="76" height="76" />
+						<div class="seller-identity">
+							<span>Продавец</span>
+							<h2 id="seller-name">Александр</h2>
+						</div>
+						<p>Помогу выбрать тариф и разобраться с активацией.</p>
+						<div class="seller-sites">
+							<a id="seller-avito" target="_blank" rel="noopener noreferrer">
+								<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="7" cy="15" r="6.5" fill="#04e061"/><circle cx="17.5" cy="6.5" r="6" fill="#00aaff"/><circle cx="18" cy="18" r="4.5" fill="#ff4053"/><circle cx="6" cy="4" r="3.5" fill="#a169f7"/></svg>
+								Avito
+							</a>
+							<span class="seller-tenure"><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-award-02"></i></span>Общий стаж 14 лет</span>
+						</div>
+						<div class="seller-chats" role="group" aria-label="Написать продавцу">
+							<a id="seller-telegram" target="_blank" rel="noopener noreferrer"><img src="../assets/images/messenger-telegram.webp" width="26" height="26" alt="" />Telegram</a>
+							<a id="seller-max" target="_blank" rel="noopener noreferrer"><img src="../assets/images/messenger-max.webp" width="26" height="26" alt="" />MAX</a>
+						</div>
+					</section>
+					<div class="buyer-actions">
+						<button type="button" aria-haspopup="dialog" aria-controls="buyer-terms"><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-shield-01"></i></span>Гарантии</button>
+						<button type="button" aria-haspopup="dialog" aria-controls="buyer-faq"><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-help-circle"></i></span>Частые вопросы</button>
+					</div>
+				</div>
+				<section class="catalog-vpn">
+					<span class="vpn-world" aria-hidden="true"><i></i></span>
+					<div class="catalog-vpn-label">
+						<span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-shield-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path d="M12 3 4.5 6v5.7c0 4.5 2.8 7.8 7.5 9.3 4.7-1.5 7.5-4.8 7.5-9.3V6z"></path>
+								<path d="m9 12 2 2 4-4"></path></svg></span
+						><span>VPN-сервис</span>
+					</div>
+					<h3>VPN для телефона и компьютера</h3>
+					<p>Подключение и настройка через Telegram.</p>
+					<a class="catalog-vpn-link" data-vpn-order="" href="https://t.me/vpnplatina_bot?start=tND6jmX" rel="noopener noreferrer" target="_blank"
+						><span>Подключить VPN</span
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-arrow-right-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></span
+					></a>
+				</section>
+				<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+					<defs>
+						<linearGradient id="rating-gold" x2="0" y2="1">
+							<stop stop-color="#ffe595" />
+							<stop offset="1" stop-color="#ffac23" />
+						</linearGradient>
+						<path
+							id="rating-star"
+							d="M12.7972 2.90494C13.2554 3.57043 13.9479 4.70769 14.6514 6.04507C15.1942 7.07701 15.4657 7.59298 15.8551 7.86959C16.2444 8.14621 16.812 8.2313 17.9472 8.40149C19.5204 8.63736 20.6806 8.89214 21.3467 9.05516C21.735 9.15017 21.9976 9.50036 21.9976 9.9001C21.9976 10.1262 21.9127 10.344 21.7606 10.5113C21.0637 11.2777 20.3487 12.0836 19.4701 12.961C18.605 13.8249 18.1724 14.2569 18.0253 14.7261C17.8781 15.1954 17.9834 15.7792 18.1939 16.9469C18.3735 17.9433 18.5569 19.1306 18.6921 20.4219C18.7528 21.0024 18.2921 21.5 17.7085 21.5C17.6522 21.5 17.5967 21.4962 17.542 21.4824C17.0502 21.3578 15.919 20.7845 14.1246 19.7243C13.0722 19.1025 12.5461 18.7917 11.9993 18.7917C11.4526 18.7917 10.9265 19.1026 9.87427 19.7244C8.08025 20.7845 6.94977 21.3578 6.45797 21.4824C6.40334 21.4962 6.34784 21.5 6.29148 21.5C5.70788 21.5 5.24716 21.0024 5.30793 20.4219C5.44314 19.1306 5.6265 17.9433 5.80612 16.9469C6.01661 15.7792 6.12186 15.1954 5.97471 14.7261C5.82756 14.2569 5.395 13.8249 4.52987 12.961C3.65132 12.0836 2.93633 11.2777 2.23944 10.5113C2.08729 10.344 2.00244 10.1262 2.00244 9.9001C2.00244 9.50036 2.265 9.15017 2.65328 9.05516C3.31945 8.89214 4.4796 8.63736 6.05284 8.40149C7.18801 8.2313 7.75559 8.14621 8.14498 7.86958C8.53437 7.59295 8.80577 7.07698 9.34859 6.04505C10.0521 4.70768 10.7445 3.57044 11.2026 2.90495C11.3825 2.64364 11.6827 2.5 11.9999 2.5C12.3171 2.5 12.6173 2.64364 12.7972 2.90494Z"
+						/>
+					</defs>
+				</svg>
+				<section class="reviews" id="review-examples" aria-labelledby="example-title">
+					<div class="review-heading">
+						<h2 id="example-title">Отзывы покупателей</h2>
+						<p id="example-status"></p>
+						<button type="button" class="review-button" id="review-open">Оставить отзыв</button>
+					</div>
+					<p id="example-info"></p>
+					<div id="example-list"></div>
+					<button type="button" class="review-button" id="example-more" hidden>Показать ещё</button>
+				</section>
+				<script defer src="../assets/scripts/review-preview.js?v=6.15.15"></script>
+				<dialog class="buyer-dialog" id="buyer-terms" aria-labelledby="buyer-terms-title">
+					<div class="buyer-box">
+						<header><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-shield-01"></i></span><h2 id="buyer-terms-title">Гарантии</h2><button type="button" aria-label="Закрыть" autofocus><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-cancel-01"></i></span></button></header>
+						<div class="buyer-content">
+							<section><h3>До оплаты</h3><p>Согласуем товар, тариф, итоговую сумму и срок получения в переписке. Для игрового ключа сверим платформу и регион аккаунта.</p></section>
+							<section><h3>После покупки</h3><p>Подскажу, где проверить подписку, баланс кредитов или активацию ключа. Если возникнет ошибка, помогу разобраться в том же чате.</p></section>
+							<section><h3>Замена и возврат</h3><p>Уточните условия для выбранного товара до оплаты. Если товар не соответствует заказу, сохраните переписку и подтверждение оплаты и свяжитесь со мной.</p></section>
+						</div>
+						<button class="buyer-contact" type="button"><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-headset"></i></span>Связаться с продавцом</button>
+					</div>
+				</dialog>
+				<dialog class="buyer-dialog" id="buyer-faq" aria-labelledby="buyer-faq-title">
+					<div class="buyer-box">
+						<header><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-help-circle"></i></span><h2 id="buyer-faq-title">Частые вопросы</h2><button type="button" aria-label="Закрыть" autofocus><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-cancel-01"></i></span></button></header>
+						<div class="buyer-content">
+							<details name="buyer-faq"><summary>Как оформить и оплатить заказ?</summary><p>Выберите товар и тариф. Напишите Александру в Telegram или MAX. До оплаты согласуйте итоговую сумму, способ оплаты и срок получения.</p></details>
+							<details name="buyer-faq"><summary>Почему цена указана «от»?</summary><p>На карточке указана начальная цена. Итог зависит от тарифа, региона и курса валют. Уточните сумму для своего заказа перед оплатой.</p></details>
+							<details name="buyer-faq"><summary>Сколько ждать после оплаты?</summary><p>Срок зависит от товара и способа активации. Если заказ нужен к определённому времени, сообщите об этом до оплаты.</p></details>
+							<details name="buyer-faq"><summary>Нужно ли передавать пароль?</summary><p>Нет. Не отправляйте пароли, коды входа или ключи сессии. Если сервис запросит подтверждение личности, пройдите проверку самостоятельно.</p></details>
+							<details name="buyer-faq"><summary>Как проверить покупку?</summary><p>Для подписки проверьте тариф и дату продления в профиле. Для кредитов откройте баланс. После активации игрового ключа проверьте библиотеку нужного аккаунта.</p></details>
+							<details name="buyer-faq"><summary>Что делать, если активация не прошла?</summary><p>Напишите в тот же чат, где оформляли заказ. Укажите товар и время покупки, приложите снимок ошибки без личных данных. Не оплачивайте заказ повторно.</p></details>
+							<details name="buyer-faq"><summary>Можно ли заменить товар или вернуть деньги?</summary><p>Напишите продавцу и опишите проблему. Укажите, был ли активирован ключ или подключена подписка. Условия замены и возврата уточните для конкретного товара до оплаты.</p></details>
+						</div>
+						<button class="buyer-contact" type="button"><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-headset"></i></span>Связаться с продавцом</button>
+					</div>
+				</dialog>
+				<dialog id="rating-dialog" aria-labelledby="rating-title">
+  <form method="dialog">
+    <button class="rating-close" aria-label="Закрыть">×</button>
+    <h2 id="rating-title">Как рассчитан рейтинг</h2>
+    <div class="rating-summary">
+      <div id="rating-value"></div>
+      <div id="rating-percent"></div>
+      <div class="rating-track" aria-hidden="true"><div id="rating-fill"></div></div>
+      <div id="rating-counts"></div>
+    </div>
+    <p>Мы умножаем долю положительных отзывов на 5 и округляем до десятых.</p>
+    <div id="rating-formula"></div>
+    <div id="rating-source"></div>
+    <button class="review-button" autofocus>Понятно</button>
+  </form>
+</dialog>
+<dialog id="review-dialog"  aria-labelledby="review-title">
+					<button class="review-close" aria-label="Закрыть" type="button">×</button>
+					<form id="review-form">
+						<h2 id="review-title">Ваш отзыв</h2>
+						<fieldset>
+							<legend>Как прошла покупка?</legend>
+							<div class="review-choice">
+								<label><input type="radio" name="rating" value="5" required /><span><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-thumbs-up"></i></span>Положительный</span></label>
+								<label><input type="radio" name="rating" value="1" required /><span><span class="ui-icon" aria-hidden="true"><i class="hgi hgi-stroke hgi-thumbs-down"></i></span>Отрицательный</span></label>
+							</div>
+						</fieldset>
+						<label>Имя или псевдоним<input name="name" required maxlength="48" placeholder="Как вас представить?" /></label>
+						<div class="review-purchase">
+							<div class="service-picker">
+								<span id="service-label">Товар и услуга</span>
+								<input type="hidden" name="service" />
+								<button id="service-toggle" type="button" aria-expanded="false" aria-controls="service-options" aria-labelledby="service-label service-toggle">Не указывать</button>
+								<div id="service-options" hidden></div>
+							</div>
+							<label>Сумма, ₽<input type="text" maxlength="7" pattern="[0-9]*" inputmode="numeric" name="amount" placeholder="₽" /></label>
+						</div>
+						<label>Отзыв<textarea name="message" rows="4" required maxlength="500" placeholder="Как всё прошло? Можно ответить в двух словах или эмодзи."></textarea></label>
+						<p id="review-note"></p>
+						<p role="alert" id="review-error"></p>
+						<button class="review-button" type="submit">Отправить отзыв</button>
+					</form>
+					<div id="review-success" hidden role="status">
+						<span aria-hidden="true">✓</span>
+						<h2 id="review-sent">Отзыв сохранён</h2>
+						<p></p>
+						<button class="review-button" type="button">Готово</button>
+					</div>
+				</dialog>
+				<script defer src="../assets/settings/reviews.js?v=6.15.15"></script>
+				<script defer src="../assets/scripts/reviews.js?v=6.15.15"></script>
+
+			</main>
+			<aside aria-label="Информация о магазине" class="right-rail shop-right">
+				<div class="shop-side-feature">
+					<span class="shop-banner-label"
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-shopping-bag-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path d="M5 8h14l2 13H3L5 8Z"></path>
+								<path d="M8 9V6a4 4 0 0 1 8 0v3"></path></svg
+						></span>
+						Цифровые товары</span
+					>
+					<h2>AI для ваших задач</h2>
+					<p>Нейросети, подписки и цифровые товары в одном каталоге.</p>
+					<a class="shop-banner-cta" href="#shop-list"
+						>Выбрать товар
+						<span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-arrow-right-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path d="M4 12h15m-6-6 6 6-6 6"></path></svg></span
+					></a>
+				</div>
+				<section class="rail-card shop-order">
+					<h3>Как заказать</h3>
+					<div>
+						<span>01</span>
+						<p><strong>Выберите товар</strong><small>Откройте описание и условия.</small></p>
+					</div>
+					<div>
+						<span>02</span>
+						<p><strong>Свяжитесь с продавцом</strong><small>Уточните стоимость и наличие.</small></p>
+					</div>
+					<div>
+						<span>03</span>
+						<p><strong>Согласуйте получение</strong><small>Оплата и выдача — по договорённости.</small></p>
+					</div>
+				</section>
+
+			</aside>
+		</div>
+		<nav aria-label="Быстрая навигация" class="bottom-nav shop-page-dock">
+			<a aria-label="Руководство" href="../"
+				><span aria-hidden="true" class="ui-icon"
+					><i class="hgi hgi-stroke hgi-home-01"></i
+					><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+						<path d="M3 10.5 12 3l9 7.5V20H15v-7H9v7H3z"></path></svg></span></a
+			><a aria-label="Видео" href="../#video-guide"
+				><span aria-hidden="true" class="ui-icon"
+					><i class="hgi hgi-stroke hgi-play-circle"></i
+					><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+						<circle cx="12" cy="12" r="9"></circle>
+						<path d="m10 8 6 4-6 4z"></path></svg></span></a
+			><a aria-current="page" aria-label="Товары" href="#shop-list"
+				><span aria-hidden="true" class="ui-icon"
+					><i class="hgi hgi-stroke hgi-shopping-bag-01"></i
+					><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+						<path d="M5 8h14l2 13H3L5 8Z"></path>
+						<path d="M8 9V6a4 4 0 0 1 8 0v3"></path></svg></span></a
+			><a aria-label="Поиск по сайту" href="#search-panel" id="shop-mobile-search"
+				><span aria-hidden="true" class="ui-icon"
+					><i class="hgi hgi-stroke hgi-search-01"></i
+					><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+						<circle cx="10.8" cy="10.8" r="6.8"></circle>
+						<path d="m16 16 4.5 4.5"></path></svg></span></a
+			><button aria-haspopup="dialog" aria-label="Меню" id="shop-menu-toggle" type="button">
+				<span aria-hidden="true" class="ui-icon"
+					><i class="hgi hgi-stroke hgi-menu-01"></i><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg
+				></span>
+			</button>
+		</nav>
+		<dialog aria-labelledby="shop-detail-title" class="shop-dialog" id="shop-detail">
+			<div class="shop-dialog-inner">
+				<button aria-label="Закрыть" class="icon-button shop-dialog-close" id="shop-close" type="button">
+					<span aria-hidden="true" class="ui-icon"
+						><i class="hgi hgi-stroke hgi-cancel-01"></i
+						><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg
+					></span>
+				</button>
+				<div id="shop-detail-body"></div>
+			</div>
+		</dialog>
+		<dialog aria-labelledby="shop-max-title" class="shop-dialog shop-contact-dialog" id="shop-max-dialog">
+			<div class="shop-dialog-inner">
+				<div aria-hidden="true" class="ag-drag-grip"></div>
+				<button aria-label="Закрыть" class="icon-button shop-dialog-close" id="shop-max-close" type="button">
+					<span aria-hidden="true" class="ui-icon"
+						><i class="hgi hgi-stroke hgi-cancel-01"></i
+						><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg
+					></span></button
+				><img alt="" class="shop-contact-logo" height="56" src="../assets/images/messenger-max.webp?v=6.15.15" width="56" />
+				<h2 id="shop-max-title">Связаться в MAX</h2>
+				<p>Найдите продавца в MAX по номеру телефона.</p>
+				<input aria-label="Номер телефона продавца" class="shop-contact-number" id="shop-max-number" readonly="" type="text" value="+79160933963" />
+				<div class="shop-contact-actions">
+					<button class="shop-buy" id="shop-max-copy" type="button">Скопировать номер</button
+					><a class="shop-secondary" href="https://web.max.ru/" rel="noopener noreferrer" target="_blank">Открыть MAX</a>
+				</div>
+				<p aria-live="polite" class="shop-copy-status" id="shop-copy-status" role="status"></p>
+			</div>
+		</dialog>
+		<script src="../assets/scripts/compat.js?v=6.15.15"></script>
+		<script src="../assets/scripts/site-config.js"></script>
+		<script src="../assets/settings/products.js?v=6.15.15"></script>
+		<script src="../assets/scripts/shop.js?v=6.15.15"></script>
+		<dialog aria-labelledby="support-title" class="ag-support-dialog" id="support-dialog">
+			<div class="ag-support-inner">
+				<div aria-hidden="true" class="ag-sheet-grip"></div>
+				<button aria-label="Закрыть" class="icon-button ag-support-close" id="support-close" type="button">
+					<span aria-hidden="true" class="ui-icon"
+						><i class="hgi hgi-stroke hgi-cancel-01"></i
+						><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg
+					></span>
+				</button>
+				<div class="ag-support-intro">
+					<span class="ag-support-mark"
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-headset"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path
+									d="M3 13v-2a9 9 0 0 1 18 0v2M3 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2zM19 18c0 2-2 3-5 3h-2"
+								></path></svg></span
+					></span>
+					<h2 id="support-title">Поддержка</h2>
+					<p>Поможем с руководством, выбором товара и оформлением заказа.</p>
+				</div>
+				<div class="ag-support-divider"></div>
+				<div class="ag-support-channels">
+					<a class="ag-support-channel" href="https://t.me/snoxcoff" id="support-telegram" rel="noopener noreferrer" target="_blank"
+						><img alt="" height="40" src="../assets/images/messenger-telegram.webp" width="40" /><span class="ag-support-channel-text"
+							><strong>Telegram</strong><small id="support-telegram-name">@snoxcoff</small></span
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-arrow-right-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path d="m9 6 6 6-6 6"></path></svg></span></a
+					><button aria-controls="support-max-info" aria-expanded="false" class="ag-support-channel" id="support-max-toggle" type="button">
+						<img alt="" height="40" src="../assets/images/messenger-max.webp" width="40" /><span class="ag-support-channel-text"
+							><strong>MAX</strong><small>Связаться по номеру телефона</small></span
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-arrow-right-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg
+						></span>
+					</button>
+					<div class="ag-support-max-info" hidden="" id="support-max-info">
+						<span class="ag-support-number" id="support-phone"></span>
+						<div class="ag-support-actions">
+							<button id="support-copy" type="button">Копировать номер</button
+							><a href="https://web.max.ru/" id="support-max-link" rel="noopener noreferrer" target="_blank">Открыть MAX</a>
+						</div>
+						<p id="support-copy-status" role="status"></p>
+					</div>
+				</div>
+				<p class="ag-support-note">Выберите удобный мессенджер для связи.</p>
+			</div>
+		</dialog>
+		<script src="../assets/scripts/support.js?v=6.15.15"></script>
+		<dialog aria-label="Меню" class="ag-support-dialog ag-shop-menu" id="shop-menu-dialog">
+			<div aria-hidden="true" class="ag-drag-grip"></div>
+			<div class="ag-shop-menu-title">
+				<h2>Меню</h2>
+				<button aria-label="Закрыть" class="icon-button" id="shop-menu-close" type="button">
+					<span class="ui-icon"
+						><i class="hgi hgi-stroke hgi-cancel-01"></i><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg
+					></span>
+				</button>
+			</div>
+			<nav aria-label="Навигация по сайту">
+				<div class="nav-items">
+					<a href="../"
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-home-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path d="M3 10.5 12 3l9 7.5V20H15v-7H9v7H3z"></path></svg
+						></span>
+						Руководство</a
+					><a aria-current="page" class="active" href="./"
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-shopping-bag-01"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path d="M5 8h14l2 13H3L5 8Z"></path>
+								<path d="M8 9V6a4 4 0 0 1 8 0v3"></path></svg
+						></span>
+						Товары</a
+					>
+				</div>
+				<div class="shop-nav-title">Руководство</div>
+				<div class="nav-items">
+					<a href="../#video-guide"
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-play-circle"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<circle cx="12" cy="12" r="9"></circle>
+								<path d="m10 8 6 4-6 4z"></path></svg
+						></span>
+						Видеоинструкция</a
+					><a href="../#prompts"
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-ai-magic"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"></path></svg
+						></span>
+						Промпты</a
+					><a href="../#faq"
+						><span aria-hidden="true" class="ui-icon"
+							><i class="hgi hgi-stroke hgi-help-circle"></i
+							><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+								<circle cx="12" cy="12" r="9"></circle>
+								<path d="M9 9a3 3 0 1 1 4 3c-1 1-1 1-1 2m0 3h.01"></path></svg
+						></span>
+						Частые вопросы</a
+					>
+				</div>
+			</nav>
+		</dialog>
+		<script src="../assets/scripts/polish.js?v=6.15.15"></script>
+		<script src="../assets/scripts/snow.js?v=6.15.15"></script>
+		<div aria-hidden="true" hidden="" id="search-shade"></div>
+		<script src="../assets/data/content.js?v=6.15.15"></script>
+		<script src="../assets/data/guide-search-index.js?v=6.15.15"></script>
+		<script src="../assets/scripts/global-search.js?v=6.15.15"></script>
+		<script src="../assets/scripts/occium.js?v=6.15.15"></script>
+		<script src="../assets/scripts/media-shaders.js?v=6.15.15"></script>
+		<script src="../assets/scripts/media-background.js?v=6.15.15"></script>
+		<script src="../assets/scripts/media-home.js?v=6.15.15"></script>
+		<script src="../assets/scripts/hugeicons-data.js?v=6.15.15"></script>
+		<script src="../assets/scripts/media-refinement.js?v=6.15.15"></script>
+		<script src="../assets/scripts/media-parity.js?v=6.15.15"></script>
+	</body>
+</html>

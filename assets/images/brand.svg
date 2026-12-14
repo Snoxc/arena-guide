@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs>
+  <linearGradient id="ice" x1="0" y1="0" x2=".8" y2="1">
+   <stop stop-color="#f6fdff"/><stop offset=".58" stop-color="#b2e8ff"/><stop offset="1" stop-color="#54b5ed"/>
+  </linearGradient>
+  <linearGradient id="sky" x2="1" y2=".6">
+   <stop stop-color="#248fcf"/><stop offset="1" stop-color="#8fdbff"/>
+  </linearGradient>
+ </defs>
+ <style>
+  .spark{transform-origin:51px 12px;animation:glint 5s ease-in-out infinite}
+  @keyframes glint{0%,65%,100%{transform:rotate(0) scale(1)}78%{transform:rotate(45deg) scale(.7)}90%{transform:rotate(90deg) scale(1.16)}100%{transform:rotate(90deg)}}
+ </style>
+ <path fill="url(#sky)" d="M5 53 24 12q3-6 8-6h5L17 53q-2 4-6 4H7q-4 0-2-4Z"/>
+ <path fill="url(#ice)" d="M24 12q3-6 8-6 5 0 8 7l19 40q2 4-3 4h-5q-5 0-7-5L30 20l-4-7Z"/>
+ <path fill="url(#ice)" d="M21 51l5-11h14l5 11Z"/>
+ <path class="spark" fill="#8edfff" d="M51 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10"/>
+</svg>
